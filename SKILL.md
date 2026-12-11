@@ -4,8 +4,8 @@ description: "Intelligent skill router and CREATOR. Analyzes ANY input to recomm
 license: MIT
 metadata:
   version: 4.0.0
-  model: claude-opus-4-5-20251101
-  subagent_model: claude-opus-4-5-20251101
+  model: claude-opus-5-5
+  subagent_model: claude-opus-5-5
   domains: [meta-skill, automation, skill-creation, orchestration, agentic, routing]
   type: orchestrator
   inputs: [any-input, user-goal, domain-hints]
@@ -14,9 +14,11 @@ metadata:
 
 # SkillForge 4.0 - Intelligent Skill Router & Creator
 
+*Last updated: 2026-12-11 (template frontmatter: version, status and review-by under metadata so quick_validate passes; validate-skill.py reads the same shape; review r2); 2026-12-11 (model ids moved from Opus 4.5 to Opus 5.5 here, in the config reference and the synthesis diagram; the new-skill template no longer pins a model; bead claude-code-q162.4)*
+
 Analyzes ANY input to find, improve, or create the right skill.
 
-Trimmed 2026-07 (System-Audit AUDIT-028) to its used core: Phase-0 triage, the create/improve decision, the spec+generation workflow, and output conventions. The deep analysis ceremony (11 thinking lenses, regression questioning, multi-agent synthesis panel, consensus protocol, evolution/timelessness scoring, architecture pattern selection, config, changelog) moved to `references/` — load a reference when you need the full framework, not on every invocation. This repo is forked to `xiaofjiang/SkillForge` (AUDIT-049) so local edits like this one persist and sync via normal machine setup instead of living only in an untracked clone (`~/.claude/.gitignore` still excludes `skills/skillforge/`; clone the fork, not upstream — see Extension Points).
+Trimmed 2026-07 (System-Audit AUDIT-028) to its used core: Phase-0 triage, the create/improve decision, the spec+generation workflow, and output conventions. The deep analysis ceremony (11 thinking lenses, regression questioning, multi-agent synthesis panel, consensus protocol, evolution/timelessness scoring, architecture pattern selection, config, changelog) moved to `references/`: load a reference when you need the full framework, not on every invocation. This repo is forked to `xiaofjiang/SkillForge` (AUDIT-049) so local edits like this one persist and sync via normal machine setup instead of living only in an untracked clone (`~/.claude/.gitignore` still excludes `skills/skillforge/`; clone the fork, not upstream: see Extension Points).
 
 ---
 
@@ -45,7 +47,7 @@ ANY INPUT → Phase 0: Triage (classify, scan ecosystem, decide) →
   COMPOSE / CLARIFY → hand off / ask
 ```
 
-Phase 1 (deep analysis: 11 thinking lenses, regression questioning, automation analysis) and Phase 4 (multi-agent synthesis panel) are full frameworks documented in `references/` — see the References section below. This file covers Phase 0 (below, in full), and the spec+generation workflow (Phase 2/3) that most invocations actually need.
+Phase 1 (deep analysis: 11 thinking lenses, regression questioning, automation analysis) and Phase 4 (multi-agent synthesis panel) are full frameworks documented in `references/`: see the References section below. This file covers Phase 0 (below, in full), and the spec+generation workflow (Phase 2/3) that most invocations actually need.
 
 ## Commands
 
@@ -79,7 +81,7 @@ These are non-negotiable and apply to every CREATE_NEW and IMPROVE_EXISTING path
 
 ## Phase 0: Skill Triage
 
-Before creating anything, SkillForge intelligently analyzes your input to determine the best action. This is the used core of the skill — nearly every invocation ends here.
+Before creating anything, SkillForge intelligently analyzes your input to determine the best action. This is the used core of the skill: nearly every invocation ends here.
 
 ### Decision Matrix
 
@@ -89,8 +91,8 @@ Before creating anything, SkillForge intelligently analyzes your input to determ
 | (any) | Match ≥80% + other input | **USE_EXISTING** (recommend skill) |
 | (any) | Match 50-79% | **IMPROVE_EXISTING** (load + enhance) |
 | (any) | Match <50% + explicit create | **CREATE_NEW** (proceed to Phase 1) |
-| Multi-domain detected | — | **COMPOSE** (suggest skill chain) |
-| Ambiguous input | — | **CLARIFY** (ask for more info) |
+| Multi-domain detected | n/a | **COMPOSE** (suggest skill chain) |
+| Ambiguous input | n/a | **CLARIFY** (ask for more info) |
 
 ### Triage Script
 
@@ -126,7 +128,7 @@ python scripts/discover_skills.py
 
 ### Before drafting: gather requirements
 
-Explicit (what was literally asked) + implicit (unstated but expected) + unknown-unknowns (expert-level considerations) + domain context (related/overlapping skills — `ls ~/.claude/skills/`, grep existing triggers). Full 11-lens deep-analysis version of this step: `references/multi-lens-framework.md` and `references/regression-questions.md`.
+Explicit (what was literally asked) + implicit (unstated but expected) + unknown-unknowns (expert-level considerations) + domain context (related/overlapping skills: `ls ~/.claude/skills/`, grep existing triggers). Full 11-lens deep-analysis version of this step: `references/multi-lens-framework.md` and `references/regression-questions.md`.
 
 ### Specification structure
 
@@ -278,4 +280,4 @@ Any skill this session CREATED or MATERIALLY edited (trigger/description changes
 2. **New synthesis agents:** extend the panel beyond 4 in `references/synthesis-protocol.md`
 3. **Custom architecture patterns:** add to `references/architecture-and-config.md`
 4. **Script patterns:** add to `references/script-patterns-catalog.md`
-5. **Machine setup:** this skill is not vendored (`.gitignore` excludes `skills/skillforge/`) — clone the fork, not upstream: `git clone https://github.com/xiaofjiang/SkillForge ~/.claude/skills/skillforge` (AUDIT-049). Fork exists so local edits (like this trim, and the `discover_skills.py` case-insensitivity fix) persist across machines instead of living only in one untracked clone.
+5. **Machine setup:** this skill is not vendored (`.gitignore` excludes `skills/skillforge/`); clone the fork, not upstream: `git clone https://github.com/xiaofjiang/SkillForge ~/.claude/skills/skillforge` (AUDIT-049). Fork exists so local edits (like this trim, and the `discover_skills.py` case-insensitivity fix) persist across machines instead of living only in one untracked clone.

@@ -89,7 +89,9 @@ class SkillValidator:
 
     def validate_frontmatter(self):
         """Validate frontmatter fields."""
-        required_fields = ["name", "version", "description", "license", "model"]
+        # House frontmatter (quick_validate.py, SKILL.md "Lifecycle frontmatter at birth"): name and
+        # description at top level; version, status and review-by under metadata; no top-level model.
+        required_fields = ["name", "description"]
 
         for field in required_fields:
             self.check(
@@ -108,8 +110,9 @@ class SkillValidator:
             )
 
         # Check version format (semver)
-        if "version" in self.frontmatter:
-            version = self.frontmatter["version"]
+        meta = self.frontmatter.get("metadata") if isinstance(self.frontmatter.get("metadata"), dict) else {}
+        if "version" in self.frontmatter or "version" in meta:
+            version = meta.get("version", self.frontmatter.get("version"))
             self.check(
                 "frontmatter.version.format",
                 re.match(r'^\d+\.\d+\.\d+', str(version)),

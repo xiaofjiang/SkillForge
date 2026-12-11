@@ -1,6 +1,6 @@
 # Architecture Pattern Selection & Configuration
 
-Moved out of SKILL.md during the 2026-07 trim (AUDIT-028) — supplementary reference material for the generation phase, not needed on every invocation.
+Moved out of SKILL.md during the 2026-07 trim (AUDIT-028): supplementary reference material for the generation phase, not needed on every invocation.
 
 ## Architecture Pattern Selection
 
@@ -32,7 +32,7 @@ Is it a simple procedure?
 
 ## Configuration
 
-Aspirational config reference (not read by any script in this repo as of the 2026-07 trim — grepped, zero hits — but kept as the documented intent for `mode`/`depth`/panel-size defaults if a future script consumes it):
+Aspirational config reference (not read by any script in this repo as of the 2026-07 trim, grepped, zero hits, but kept as the documented intent for `mode`/`depth`/panel-size defaults if a future script consumes it):
 
 ```yaml
 SKILLCREATOR_CONFIG:
@@ -56,6 +56,6 @@ SKILLCREATOR_CONFIG:
     require_temporal_projection: true
 
   model:
-    primary: claude-opus-4-5-20251101
-    subagents: claude-opus-4-5-20251101
+    primary: claude-opus-5-5
+    subagents: claude-opus-5-5
 ```

@@ -1,10 +1,11 @@
 ---
 name: {{SKILL_NAME}}
-version: 1.0.0
-description: >
-  {{DESCRIPTION}}
+description: {{DESCRIPTION}}
 license: MIT
-model: claude-opus-4-5-20251101
+metadata:
+  version: 1.0.0
+  status: active
+  review-by: {{REVIEW_BY}}
 ---
 
 # {{SKILL_TITLE}}
