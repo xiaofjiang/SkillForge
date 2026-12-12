@@ -4,6 +4,8 @@ description: "Intelligent skill router and CREATOR. Analyzes ANY input to recomm
 license: MIT
 metadata:
   version: 4.0.0
+  status: active
+  review-by: 2027-06-11
   model: claude-opus-5-5
   subagent_model: claude-opus-5-5
   domains: [meta-skill, automation, skill-creation, orchestration, agentic, routing]
@@ -14,7 +16,7 @@ metadata:
 
 # SkillForge 4.0 - Intelligent Skill Router & Creator
 
-*Last updated: 2026-12-11 (template frontmatter: version, status and review-by under metadata so quick_validate passes; validate-skill.py reads the same shape; review r2); 2026-12-11 (model ids moved from Opus 4.5 to Opus 5.5 here, in the config reference and the synthesis diagram; the new-skill template no longer pins a model; bead claude-code-q162.4)*
+*Last updated: 2026-12-11 (validate-skill.py parses frontmatter as real YAML through Ruby when PyYAML is missing, and checks top-level keys plus metadata status and review-by; this skill's own metadata gained both; review r3); 2026-12-11 (template description double-quoted so a ": " in it still parses, review r3; template frontmatter: version, status and review-by under metadata so quick_validate passes; validate-skill.py reads the same shape; review r2); 2026-12-11 (model ids moved from Opus 4.5 to Opus 5.5 here, in the config reference and the synthesis diagram; the new-skill template no longer pins a model; bead claude-code-q162.4)*
 
 Analyzes ANY input to find, improve, or create the right skill.
 
@@ -193,7 +195,7 @@ python scripts/package_skill.py ~/.claude/skills/my-skill/ ./dist
 | Property | Required | Description |
 |----------|----------|--------------|
 | `name` | Yes | Hyphen-case, max 64 chars |
-| `description` | Yes | Max 1024 chars, no angle brackets |
+| `description` | Yes | Max 1024 chars, no angle brackets; one line inside double quotes (the template has them), with any `"` inside written as `\"` |
 | `license` | No | MIT, Apache-2.0, etc. |
 | `allowed-tools` | No | Restrict tool access |
 | `metadata` | Yes (lifecycle) | Custom fields; MUST include `status: active` + `review-by: YYYY-MM-DD` at birth (I-13, flagged by /system-health). Also version, model, etc. |

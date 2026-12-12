@@ -63,12 +63,25 @@ class SkillValidator:
             self.frontmatter = yaml.safe_load(match.group(1))
             return True
         except ImportError:
-            # Parse basic fields without yaml library
-            frontmatter_text = match.group(1)
-            for line in frontmatter_text.split('\n'):
-                if ':' in line:
-                    key, value = line.split(':', 1)
-                    self.frontmatter[key.strip()] = value.strip()
+            # No PyYAML: parse with Ruby's Psych (ships with macOS), never line by line,
+            # which once passed frontmatter a real YAML parser rejects. Fail closed if neither exists.
+            import json, shutil, subprocess
+            ruby = shutil.which("ruby")
+            if not ruby:
+                self.errors.append("Cannot parse frontmatter: install PyYAML or Ruby")
+                return False
+            script = ("require 'psych'; require 'date'; require 'json'; "
+                      "d = Psych.safe_load(STDIN.read, permitted_classes: [Date, Time]); "
+                      "print JSON.generate(d, {}) rescue print(JSON.generate(d.to_s))")
+            r = subprocess.run([ruby, "-e", script], input=match.group(1), capture_output=True, text=True)
+            if r.returncode != 0:
+                self.errors.append(f"Failed to parse frontmatter: {r.stderr.strip().splitlines()[0] if r.stderr.strip() else 'YAML error'}")
+                return False
+            data = json.loads(r.stdout or "null")
+            if not isinstance(data, dict):
+                self.errors.append("Frontmatter is not a mapping")
+                return False
+            self.frontmatter = data
             return True
         except Exception as e:
             self.errors.append(f"Failed to parse frontmatter: {e}")
@@ -109,8 +122,17 @@ class SkillValidator:
                 f"Skill name should be kebab-case: {name}"
             )
 
-        # Check version format (semver)
+        # Allowed top-level keys (same set as quick_validate.py); version, status, review-by live under metadata
+        allowed = {"name", "description", "license", "allowed-tools", "metadata"}
+        extra = sorted(set(self.frontmatter) - allowed)
+        self.check("frontmatter.top_level_keys", not extra,
+                   f"Unexpected top-level frontmatter key(s): {', '.join(extra)} (put version, status, review-by under metadata; no model)")
         meta = self.frontmatter.get("metadata") if isinstance(self.frontmatter.get("metadata"), dict) else {}
+        for field in ("status", "review-by"):
+            self.check(f"frontmatter.metadata.{field}", bool(meta.get(field)),
+                       f"Missing metadata.{field} (SKILL.md, Lifecycle frontmatter at birth)")
+
+        # Check version format (semver)
         if "version" in self.frontmatter or "version" in meta:
             version = meta.get("version", self.frontmatter.get("version"))
             self.check(

@@ -1,6 +1,6 @@
 ---
 name: {{SKILL_NAME}}
-description: {{DESCRIPTION}}
+description: "{{DESCRIPTION}}"
 license: MIT
 metadata:
   version: 1.0.0
