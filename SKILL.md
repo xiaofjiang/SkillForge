@@ -168,7 +168,7 @@ Validate before Phase 3: all sections present, every decision has a WHY, timeles
 |-------|-------------|
 | Frontmatter | Only allowed properties (name, description, license, allowed-tools, metadata); metadata carries `status: active` + `review-by:` (I-13) |
 | Name | Hyphen-case, ≤64 chars |
-| Description | ≤1024 chars, no angle brackets |
+| Description | ≤285 chars (about 210 is the norm; more triggers go in the body), no angle brackets |
 | Triggers | 3-5 distinct, natural language |
 | Phases | 1-3 max, not over-engineered |
 | Verification | Concrete, measurable |
@@ -195,7 +195,7 @@ python scripts/package_skill.py ~/.claude/skills/my-skill/ ./dist
 | Property | Required | Description |
 |----------|----------|--------------|
 | `name` | Yes | Hyphen-case, max 64 chars |
-| `description` | Yes | Max 1024 chars, no angle brackets; one line inside double quotes (the template has them), with any `"` inside written as `\"` |
+| `description` | Yes | Max 285 chars (the format allows 1024, the start list does not have the room), no angle brackets; one line inside double quotes (the template has them), with any `"` inside written as `\"` |
 | `license` | No | MIT, Apache-2.0, etc. |
 | `allowed-tools` | No | Restrict tool access |
 | `metadata` | Yes (lifecycle) | Custom fields; MUST include `status: active` + `review-by: YYYY-MM-DD` at birth (I-13, flagged by /system-health). Also version, model, etc. |
@@ -245,7 +245,7 @@ Any skill this session CREATED or MATERIALLY edited (trigger/description changes
 
 - [ ] Frontmatter valid (only allowed properties)
 - [ ] Name is hyphen-case, ≤64 chars
-- [ ] Description ≤1024 chars, no `<` or `>`
+- [ ] Description ≤285 chars (about 210 is the norm), no `<` or `>`, and `python3 ~/.claude/scripts/skill_list_size.py` exits 0 (`skill-edit` Step 7 says why)
 - [ ] 3-5 trigger phrases defined
 - [ ] Timelessness score ≥ 7
 - [ ] `python scripts/quick_validate.py` passes
