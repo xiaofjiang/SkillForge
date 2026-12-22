@@ -16,7 +16,7 @@ metadata:
 
 # SkillForge 4.0 - Intelligent Skill Router & Creator
 
-*Last updated: 2026-12-21 (Opus 5.6 model ids; Xiao, card q440, bead claude-code-en97); 2026-12-11 (validate-skill.py parses frontmatter as real YAML through Ruby when PyYAML is missing, and checks top-level keys plus metadata status and review-by; this skill's own metadata gained both; review r3); 2026-12-11 (template description double-quoted so a ": " in it still parses, review r3; template frontmatter: version, status and review-by under metadata so quick_validate passes; validate-skill.py reads the same shape; review r2); 2026-12-11 (model ids moved from Opus 4.5 to Opus 5.5 here, in the config reference and the synthesis diagram; the new-skill template no longer pins a model; bead claude-code-q162.4)*
+*Last updated: 2026-12-22 (superpowers pointers replaced: the plugin is off; hub card q480-superpowers-leftovers A, bead claude-code-k7et.7); 2026-12-21 (Opus 5.6 model ids; Xiao, card q440, bead claude-code-en97); 2026-12-11 (validate-skill.py parses frontmatter as real YAML through Ruby when PyYAML is missing, and checks top-level keys plus metadata status and review-by; this skill's own metadata gained both; review r3); 2026-12-11 (template description double-quoted so a ": " in it still parses, review r3; template frontmatter: version, status and review-by under metadata so quick_validate passes; validate-skill.py reads the same shape; review r2); 2026-12-11 (model ids moved from Opus 4.5 to Opus 5.5 here, in the config reference and the synthesis diagram; the new-skill template no longer pins a model; bead claude-code-q162.4)*
 
 Analyzes ANY input to find, improve, or create the right skill.
 
@@ -221,12 +221,12 @@ Scripts enable a skill to be agentic (autonomous, self-verifying). Categories: v
 
 Every NEW skill is substantive per the `verify-harness` size gate and takes its skill-authoring lane; the subagent test below is that lane's minimum stage. For a skill whose failure would cost real data or trust (data pipelines, live-write wrappers, verification/gate skills), run the lane's full sequence (adversarial panel to unanimous, fresh-subagent trigger test with counts, cross-model audit with pre-mortem). vollis-catalog and verify-harness itself were both validated that way.
 
-Any skill this session CREATED or MATERIALLY edited (trigger/description changes, new modes, restructured steps) must be tested with `superpowers:testing-skills-with-subagents` BEFORE it is declared done (audit I-2). This is TDD for skills: a fresh subagent gets realistic trigger phrases and we watch whether the right skill fires and its steps get followed, before the skill goes live. Skills are Xiao's real codebase; the recurring pain classes here (trigger misfires, wrong-pathway defaults surviving an edit) are exactly what a pre-deploy test catches.
+Any skill this session CREATED or MATERIALLY edited (trigger/description changes, new modes, restructured steps) must be tested with the method in `references/testing-skills.md` BEFORE it is declared done (audit I-2). This is TDD for skills: a fresh subagent gets realistic trigger phrases and we watch whether the right skill fires and its steps get followed, before the skill goes live. Skills are Xiao's real codebase; the recurring pain classes here (trigger misfires, wrong-pathway defaults surviving an edit) are exactly what a pre-deploy test catches.
 
 - Run it on the just-built/edited skill; feed it the trigger phrases a real user would type plus one or two neighbor-skill phrases that should NOT fire it.
 - If the wrong skill fires, or a step is skipped or misread, fix the SKILL.md and re-test until clean, inside the round budget with Xiao's yes before a third round (`verify-harness`, "Proportionality"). Do not close the work on a failing test.
 - Trivial cosmetic edits (a typo, a one-word description tweak) are exempt; anything touching triggers, routing, or steps is not.
-- `skill-edit` carries a related step 7, but scoped tighter (a quick subagent test only for boundary/routing edits). This skillforge gate is broader: it applies on the CREATE path and to any material edit (new modes, restructured steps), and names the specific `superpowers:testing-skills-with-subagents` skill rather than the generic pattern.
+- `skill-edit` carries a related step 7, but scoped tighter (a quick subagent test only for boundary/routing edits). This skillforge gate is broader: it applies on the CREATE path and to any material edit (new modes, restructured steps), and follows `references/testing-skills.md` in full.
 
 ---
 
@@ -249,7 +249,7 @@ Any skill this session CREATED or MATERIALLY edited (trigger/description changes
 - [ ] 3-5 trigger phrases defined
 - [ ] Timelessness score ≥ 7
 - [ ] `python scripts/quick_validate.py` passes
-- [ ] Created/materially-edited skill passed `superpowers:testing-skills-with-subagents` (right skill fires, steps followed)
+- [ ] Created/materially-edited skill passed the `references/testing-skills.md` test (right skill fires, steps followed)
 - [ ] Second review ran on Sol, with Gemini and DeepSeek in parallel (2026-12-05), from the reusable brief, one round plus one confirm, a third only on Xiao's yes (`model-and-subagent-routing` Step 4, "The second reviewer of a skill build is Sol"; card D8, 2026-11-22)
 - [ ] The build report ends with the thread-tree cost line, given at each milestone too (`skill-edit` Step 10, the one owner of that line; card D8, 2026-11-22)
 

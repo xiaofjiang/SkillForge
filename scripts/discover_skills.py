@@ -5,7 +5,7 @@ discover_skills.py - Scan all skill sources and build a searchable index
 Part of the skillrecommender skill.
 
 Responsibilities:
-- Scan custom skills, superpowers, and plugin marketplaces
+- Scan custom skills and plugin marketplaces
 - Extract skill metadata (name, triggers, keywords, domain)
 - Build searchable JSON index for fast matching
 
@@ -64,12 +64,6 @@ SKILL_SOURCES = [
         "path": Path.home() / ".claude" / "skills",
         "pattern": "*/skill.md",
         "priority": 1
-    },
-    {
-        "name": "superpowers",
-        "path": Path.home() / ".claude" / "plugins" / "cache" / "superpowers" / "skills",
-        "pattern": "*/*.md",
-        "priority": 2
     },
     {
         "name": "anthropic-agent-skills",
