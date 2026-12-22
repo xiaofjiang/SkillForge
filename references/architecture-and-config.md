@@ -56,6 +56,6 @@ SKILLCREATOR_CONFIG:
     require_temporal_projection: true
 
   model:
-    primary: claude-opus-5-5
-    subagents: claude-opus-5-5
+    primary: claude-opus-5-6
+    subagents: claude-opus-5-6
 ```

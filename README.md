@@ -52,11 +52,11 @@ Deep analysis is translated into a flawless build.
 
 ### Phase 4: Multi-Agent Synthesis
 
-The generated skill is submitted to a panel of specialized Opus 5.5 agents for evaluation. **Unanimous approval is required.**
+The generated skill is submitted to a panel of specialized Opus 5.6 agents for evaluation. **Unanimous approval is required.**
 
 ![Phase 4: Multi-Agent Synthesis](assets/images/07-phase4-synthesis-panel.png)
 
-(The diagrams predate the move to Opus 5.5 and still say 4.5; the text is current.)
+(The diagrams predate the move to Opus 5.6 and still say 4.5; the text is current.)
 
 Each agent evaluates the skill against rigorous, specialized criteria:
 
@@ -166,7 +166,7 @@ By codifying expert analysis, rigorous specification, and multi-agent peer revie
 ## Requirements
 
 - Claude Code CLI
-- Claude Opus 5.5 model access
+- Claude Opus 5.6 model access
 - Python 3.8+ (for validation scripts)
 
 ## License

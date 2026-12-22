@@ -6,8 +6,8 @@ metadata:
   version: 4.0.0
   status: active
   review-by: 2027-06-11
-  model: claude-opus-5-5
-  subagent_model: claude-opus-5-5
+  model: claude-opus-5-6
+  subagent_model: claude-opus-5-6
   domains: [meta-skill, automation, skill-creation, orchestration, agentic, routing]
   type: orchestrator
   inputs: [any-input, user-goal, domain-hints]
@@ -16,7 +16,7 @@ metadata:
 
 # SkillForge 4.0 - Intelligent Skill Router & Creator
 
-*Last updated: 2026-12-11 (validate-skill.py parses frontmatter as real YAML through Ruby when PyYAML is missing, and checks top-level keys plus metadata status and review-by; this skill's own metadata gained both; review r3); 2026-12-11 (template description double-quoted so a ": " in it still parses, review r3; template frontmatter: version, status and review-by under metadata so quick_validate passes; validate-skill.py reads the same shape; review r2); 2026-12-11 (model ids moved from Opus 4.5 to Opus 5.5 here, in the config reference and the synthesis diagram; the new-skill template no longer pins a model; bead claude-code-q162.4)*
+*Last updated: 2026-12-21 (Opus 5.6 model ids; Xiao, card q440, bead claude-code-en97); 2026-12-11 (validate-skill.py parses frontmatter as real YAML through Ruby when PyYAML is missing, and checks top-level keys plus metadata status and review-by; this skill's own metadata gained both; review r3); 2026-12-11 (template description double-quoted so a ": " in it still parses, review r3; template frontmatter: version, status and review-by under metadata so quick_validate passes; validate-skill.py reads the same shape; review r2); 2026-12-11 (model ids moved from Opus 4.5 to Opus 5.5 here, in the config reference and the synthesis diagram; the new-skill template no longer pins a model; bead claude-code-q162.4)*
 
 Analyzes ANY input to find, improve, or create the right skill.
 
