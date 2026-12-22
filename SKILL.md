@@ -1,6 +1,6 @@
 ---
 name: skillforge
-description: "Intelligent skill router and CREATOR. Analyzes ANY input to recommend an existing skill, route a contained existing-skill edit to skill-edit, or create a new skill (and handle splits/merges). Uses deep iterative analysis with 11 thinking models, regression questioning, evolution lens, and multi-agent synthesis panel. Phase 0 triage ensures you never duplicate existing functionality. NOT for contained edits to an existing skill (use skill-edit)."
+description: Create a new skill, or split or merge skills; first checks whether an existing one already covers it. Triggers, make a skill for. NOT for changing an existing skill (skill-edit).
 license: MIT
 metadata:
   version: 4.0.0
@@ -16,7 +16,7 @@ metadata:
 
 # SkillForge 4.0 - Intelligent Skill Router & Creator
 
-*Last updated: 2026-12-22 (superpowers pointers replaced: the plugin is off; hub card q480-superpowers-leftovers A, bead claude-code-k7et.7); 2026-12-21 (Opus 5.6 model ids; Xiao, card q440, bead claude-code-en97); 2026-12-11 (validate-skill.py parses frontmatter as real YAML through Ruby when PyYAML is missing, and checks top-level keys plus metadata status and review-by; this skill's own metadata gained both; review r3); 2026-12-11 (template description double-quoted so a ": " in it still parses, review r3; template frontmatter: version, status and review-by under metadata so quick_validate passes; validate-skill.py reads the same shape; review r2); 2026-12-11 (model ids moved from Opus 4.5 to Opus 5.5 here, in the config reference and the synthesis diagram; the new-skill template no longer pins a model; bead claude-code-q162.4)*
+*Last updated: 2026-12-22 (description shortened after a trigger test; Xiao, hub card q478 A, bead claude-code-k7et.7); 2026-12-22 (superpowers pointers replaced: the plugin is off; hub card q480-superpowers-leftovers A, bead claude-code-k7et.7); 2026-12-21 (Opus 5.6 model ids; Xiao, card q440, bead claude-code-en97); 2026-12-11 (validate-skill.py parses frontmatter as real YAML through Ruby when PyYAML is missing, and checks top-level keys plus metadata status and review-by; this skill's own metadata gained both; review r3); 2026-12-11 (template description double-quoted so a ": " in it still parses, review r3; template frontmatter: version, status and review-by under metadata so quick_validate passes; validate-skill.py reads the same shape; review r2); 2026-12-11 (model ids moved from Opus 4.5 to Opus 5.5 here, in the config reference and the synthesis diagram; the new-skill template no longer pins a model; bead claude-code-q162.4)*
 
 Analyzes ANY input to find, improve, or create the right skill.
 
