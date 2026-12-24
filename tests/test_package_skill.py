@@ -165,6 +165,7 @@ class PackageSkillTests(unittest.TestCase):
         self.assertIn("--confirm", response.stdout)
         self.assertFalse(self.output.exists())
         self.assertIn("--confirm", self.module.__doc__)
+        # tilde-ok: the text of the help example, not a path that is opened
         self.assertIn("~/Personal/.my-skill-work/my-skill/", self.module.__doc__)
 
 
