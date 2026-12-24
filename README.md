@@ -119,7 +119,7 @@ skillforge/
 └── scripts/
     ├── validate-skill.py             # Full structural validation
     ├── quick_validate.py             # Packaging validation
-    └── package_skill.py              # Create .skill distribution files
+    └── package_skill.py              # Create .skill distribution files (shows the list first)
 ```
 
 ## Installation & Usage
@@ -149,8 +149,11 @@ python3 scripts/quick_validate.py /path/to/skill/
 # Full structural validation
 python3 scripts/validate-skill.py /path/to/skill/
 
-# Package for distribution
+# Package for distribution: the first run prints the file list and writes nothing.
+# Run the second only after Xiao has seen that list and said yes.
+# Files named like private material (students, tokens, data) are refused.
 python3 scripts/package_skill.py /path/to/skill/ ./dist
+python3 scripts/package_skill.py /path/to/skill/ ./dist --confirm
 ```
 
 ## Conclusion

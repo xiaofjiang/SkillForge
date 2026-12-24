@@ -16,7 +16,7 @@ metadata:
 
 # SkillForge 4.0 - Intelligent Skill Router & Creator
 
-*Last updated: 2026-12-24 (last small fixes of the skills audit: triage finds a skill by its own name; hub card q612 A, bead claude-code-9ui9); 2026-12-24 (skills audit fixes: commands that run here, index rebuilt before triage, Thin-Skill Standard, who builds scripts, what blocks the panel, no improvement mode, her yes on name and folder; hub card q612 A, bead claude-code-9ui9); 2026-12-24 (skills audit fixes: a new skill is built and tested outside the live skills folder, then copied in; hub card q612 A, bead claude-code-9ui9); 2026-12-22 (description shortened after a trigger test; Xiao, hub card q478 A, bead claude-code-k7et.7); 2026-12-22 (superpowers pointers replaced: the plugin is off; hub card q480-superpowers-leftovers A, bead claude-code-k7et.7); 2026-12-21 (Opus 5.6 model ids; Xiao, card q440, bead claude-code-en97); 2026-12-11 (validate-skill.py parses frontmatter as real YAML through Ruby when PyYAML is missing, and checks top-level keys plus metadata status and review-by; this skill's own metadata gained both; review r3); 2026-12-11 (template description double-quoted so a ": " in it still parses, review r3; template frontmatter: version, status and review-by under metadata so quick_validate passes; validate-skill.py reads the same shape; review r2); 2026-12-11 (model ids moved from Opus 4.5 to Opus 5.5 here, in the config reference and the synthesis diagram; the new-skill template no longer pins a model; bead claude-code-q162.4)*
+*Last updated: 2026-12-24 (packing shows the file list first, waits for her yes, and refuses private files; Xiao, hub card q644 D10 A, bead claude-code-9ui9); 2026-12-24 (last small fixes of the skills audit: triage finds a skill by its own name; hub card q612 A, bead claude-code-9ui9); 2026-12-24 (skills audit fixes: commands that run here, index rebuilt before triage, Thin-Skill Standard, who builds scripts, what blocks the panel, no improvement mode, her yes on name and folder; hub card q612 A, bead claude-code-9ui9); 2026-12-24 (skills audit fixes: a new skill is built and tested outside the live skills folder, then copied in; hub card q612 A, bead claude-code-9ui9); 2026-12-22 (description shortened after a trigger test; Xiao, hub card q478 A, bead claude-code-k7et.7); 2026-12-22 (superpowers pointers replaced: the plugin is off; hub card q480-superpowers-leftovers A, bead claude-code-k7et.7); 2026-12-21 (Opus 5.6 model ids; Xiao, card q440, bead claude-code-en97); 2026-12-11 (validate-skill.py parses frontmatter as real YAML through Ruby when PyYAML is missing, and checks top-level keys plus metadata status and review-by; this skill's own metadata gained both; review r3); 2026-12-11 (template description double-quoted so a ": " in it still parses, review r3; template frontmatter: version, status and review-by under metadata so quick_validate passes; validate-skill.py reads the same shape; review r2); 2026-12-11 (model ids moved from Opus 4.5 to Opus 5.5 here, in the config reference and the synthesis diagram; the new-skill template no longer pins a model; bead claude-code-q162.4)*
 
 Analyzes ANY input to find or create the right skill; a change to an existing skill goes to `skill-edit`.
 
@@ -196,8 +196,16 @@ Validate before Phase 3: all sections present, every decision has a WHY, timeles
 ```bash
 python3 ~/.claude/skills/skillforge/scripts/quick_validate.py ~/Personal/.my-skill-work/my-skill/     # required for packaging
 python3 ~/.claude/skills/skillforge/scripts/validate-skill.py ~/Personal/.my-skill-work/my-skill/     # full structural validation
-python3 ~/.claude/skills/skillforge/scripts/package_skill.py ~/Personal/.my-skill-work/my-skill/ ./dist
+python3 ~/.claude/skills/skillforge/scripts/package_skill.py ~/Personal/.my-skill-work/my-skill/ ./dist               # 1. prints the file list, writes nothing
+python3 ~/.claude/skills/skillforge/scripts/package_skill.py ~/Personal/.my-skill-work/my-skill/ ./dist --confirm     # 2. writes the package, only after Xiao's yes
 ```
+
+**Packing a skill to share takes two runs** (Xiao, hub card q644 D10, 2026-12-24: she sees the file list first, and private files are refused).
+
+1. Run it without `--confirm`. Show Xiao both lists in chat, the files that would be packed and the files left out, and wait for her yes. Read the packed list yourself too: the script judges names, not what a file says.
+2. On her yes, run it with `--confirm`. It prints the list again: if it is not the list she approved, move the package to the Trash and show her the new list.
+
+It packs only `SKILL.md`, a top-level README or LICENSE, and `references/`, `scripts/` and `assets/`. It refuses, and writes nothing, when a file or folder is named like private material (student, client, roster, data, state, token, secret, password and the like), when a link leads outside the skill, or when the output folder is inside the skill. Move private files out. Rename a file only when you have opened it and it holds nothing private (a script called `state.py` is stopped too). No option skips this.
 
 ### Frontmatter Requirements
 
