@@ -210,8 +210,44 @@ class SkillforgeScriptTests(unittest.TestCase):
         self.assertEqual(response.returncode, 0, response.stderr)
         return response.stdout.splitlines()
 
+    def triage_with_index(self, query, skills):
+        index = self.home / ".cache" / "skillrecommender" / "skill_index.json"
+        index.parent.mkdir(parents=True, exist_ok=True)
+        index.write_text(json.dumps({"skills": skills}))
+        result = self.run_script(TARGET / "scripts/triage_skill_request.py", query, "--json")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        return json.loads(result.stdout)["data"]
+
+    def test_skill_questions_prioritize_whole_names(self):
+        skills = [{"name": "prep-notes", "keywords": ["meal", "prep"]},
+                  {"name": "meal-prep"}, {"name": "ticktick"}, {"name": "lantern_notes"}]
+        for query, name in (
+            ("do I have a skill for meal prep?", "meal-prep"),
+            ("do I have a skill for (MEAL_PREP)?", "meal-prep"),
+            ("do I have a skill for pushing tasks to ticktick?", "ticktick"),
+            ("do I have a skill for lantern-notes?", "lantern_notes"),
+        ):
+            with self.subTest(query=query):
+                result = self.triage_with_index(query, skills)
+                self.assertEqual(result["action"], "USE_EXISTING")
+                match = result["top_matches"][0]
+                self.assertEqual(match["name"], name)
+                self.assertGreaterEqual(match["score"], 80)
+                self.assertIn(f"name match: {name}", match["reasons"])
+
+    def test_explicit_create_names_the_existing_skill(self):
+        result = self.triage_with_index("create a skill for meal prep", [{"name": "meal-prep"}])
+        self.assertEqual(result["action"], "CLARIFY")
+        self.assertIn("meal-prep", result["details"]["reason"])
+
+    def test_substrings_do_not_match_skill_names(self):
+        skills = [{"name": "close"}, {"name": "codex"}]
+        result = self.triage_with_index("do I have a skill for disclosed codexes?", skills)
+        self.assertEqual(result["action"], "CREATE_NEW")
+        self.assertEqual(result["top_matches"], [])
+
     def test_triage_improvement_uses_skill_edit(self):
-        output = self.triage("improve the lumen skill", "IMPROVE_EXISTING", 35)
+        output = self.triage("improve the lumen skill", "IMPROVE_EXISTING", 80)
         self.assertIn("  Use the skill-edit skill to change: lumen", output)
 
     def test_triage_creation_uses_skillforge(self):

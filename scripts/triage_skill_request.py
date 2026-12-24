@@ -364,13 +364,14 @@ def calculate_match_score(query: str, skill: Dict) -> Tuple[float, List[str]]:
             break
 
     # Step 4: Direct skill name match (works for any skill name)
-    if skill_name in query_lower:
-        score += 35
-        reasons.append(f"name match: {skill_name}")
+    normalized_name = re.sub(r'[-_\s]+', ' ', skill_name).strip()
+    normalized_query = re.sub(r'[-_\s]+', ' ', query_lower)
+    if normalized_name and re.search(rf'(?<!\w){re.escape(normalized_name)}(?!\w)', normalized_query):
+        score += 80
+        reasons.append(f"name match: {skill.get('name')}")
     else:
         # Check if significant query words appear in skill name
-        name_words = set(skill_name.replace("-", " ").replace("_", " ").split())
-        name_overlap = query_words & name_words
+        name_overlap = query_words & set(normalized_name.split())
         if name_overlap and any(len(w) > 3 for w in name_overlap):
             score += 20
             reasons.append(f"partial name: {', '.join(name_overlap)}")
@@ -453,7 +454,8 @@ def find_matching_skills(query: str, skills: List[Dict], limit: int = 5, signals
                 "domains": skill.get("domains", []),
             })
 
-    matches.sort(key=lambda m: m["score"], reverse=True)
+    matches.sort(key=lambda m: (f"name match: {m['name']}" in m["reasons"], m["score"]),
+                 reverse=True)
     return matches[:limit]
 
 
