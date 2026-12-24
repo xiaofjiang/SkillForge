@@ -161,6 +161,7 @@ class PackageSkillTests(unittest.TestCase):
         response = self.run_cli(self.skill, self.output, "--unknown")
         self.assertEqual(response.returncode, 1, response.stdout + response.stderr)
         self.assertIn("Usage:", response.stdout)
+        # tilde-ok: the text of the help example, not a path that is opened
         self.assertIn("~/Personal/.my-skill-work/my-skill/", response.stdout)
         self.assertIn("--confirm", response.stdout)
         self.assertFalse(self.output.exists())
