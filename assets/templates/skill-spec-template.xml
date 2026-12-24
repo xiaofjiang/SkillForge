@@ -18,7 +18,7 @@
     <version>1.0.0</version>
     <created><!-- YYYY-MM-DD --></created>
     <analysis_iterations><!-- Number of questioning rounds completed --></analysis_iterations>
-    <timelessness_score><!-- 1-10, must be ≥7 --></timelessness_score>
+    <timelessness_score><!-- 1-10, aim for ≥7; reported, does not block --></timelessness_score>
 
     <analysis_summary>
       <lenses_applied>
@@ -169,7 +169,7 @@
         <language>python</language>
 
         <invocation>
-          <command><!-- python scripts/script_name.py <args> --></command>
+          <command><!-- python3 scripts/script_name.py <args> --></command>
           <arguments>
             <argument name="input" required="true"><!-- Input file or directory --></argument>
             <argument name="--output" required="false"><!-- Output destination --></argument>
@@ -241,7 +241,7 @@
   <!-- ═══════════════════════════════════════════════════════════════════════ -->
 
   <evolution_analysis>
-    <timelessness_score><!-- 1-10, must be ≥7 --></timelessness_score>
+    <timelessness_score><!-- 1-10, aim for ≥7; reported, does not block --></timelessness_score>
     <score_justification>
       <!-- Why this skill scores X on timelessness -->
     </score_justification>

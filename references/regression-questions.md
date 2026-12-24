@@ -10,7 +10,7 @@ Regression questioning prevents premature convergence on suboptimal designs by s
 - Three consecutive rounds produce no new insights
 - All thinking models have been applied
 - At least 3 simulated expert perspectives considered
-- Evolution/timelessness explicitly evaluated with score ≥7
+- Evolution/timelessness explicitly evaluated with a score (aim for ≥7; reported, does not block)
 
 ---
 

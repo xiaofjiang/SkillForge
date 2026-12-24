@@ -28,7 +28,7 @@ cp -r skillforge ~/.claude/skills/
 SkillForge: create a skill for automated code review
 ```
 
-That's it. The system handles the entire 4-phase process autonomously.
+That's it. The system runs the entire 4-phase process and stops for Xiao's yes on the skill's name and folder.
 
 ## The Methodology
 
@@ -64,7 +64,7 @@ Each agent evaluates the skill against rigorous, specialized criteria:
 
 ### The Evolution Mandate
 
-Skills are designed for a multi-year lifespan. The Evolution/Timelessness Agent scores every skill, and it **must achieve ≥7/10 to pass**.
+Skills are designed for a multi-year lifespan. The Evolution/Timelessness Agent scores every skill. The target is ≥7/10; a lower score is reported and does not block.
 
 ![Evolution Mandate](assets/images/09-evolution-mandate.png)
 
@@ -89,7 +89,7 @@ The SkillForge methodology is guided by three core principles:
 |-----------|----------------|
 | **Engineer for Agents** | Standardized directory structure, XML-based templates, automated validation |
 | **Systematize Rigor** | 4-phase architecture, regression questioning, 11 thinking lenses, multi-agent synthesis |
-| **Design for Evolution** | Dedicated Evolution agent, mandatory ≥7/10 timelessness score, required extension points |
+| **Design for Evolution** | Dedicated Evolution agent, a reported timelessness score (target ≥7/10), required extension points |
 
 ## Directory Structure
 
@@ -132,7 +132,7 @@ cp -r skillforge ~/.claude/skills/
 ```
 
 **Usage Patterns:**
-- `SkillForge: {goal}` - Full autonomous execution
+- `SkillForge: {goal}` - Full run, stopping for Xiao's yes on the skill's name and folder
 - `create skill for {purpose}` - Natural language activation
 - `skillforge --plan-only` - Generates specification only
 
@@ -144,13 +144,13 @@ Quality is verified with automated validation scripts.
 
 ```bash
 # Quick validation (required for packaging)
-python scripts/quick_validate.py /path/to/skill/
+python3 scripts/quick_validate.py /path/to/skill/
 
 # Full structural validation
-python scripts/validate-skill.py /path/to/skill/
+python3 scripts/validate-skill.py /path/to/skill/
 
 # Package for distribution
-python scripts/package_skill.py /path/to/skill/ ./dist
+python3 scripts/package_skill.py /path/to/skill/ ./dist
 ```
 
 ## Conclusion
@@ -159,7 +159,7 @@ SkillForge is more than a tool; it is a systematic methodology for quality.
 
 ![Closing](assets/images/15-closing-methodology.png)
 
-By codifying expert analysis, rigorous specification, and multi-agent peer review into a fully autonomous system, SkillForge provides a blueprint for building the next generation of robust, reliable, and evolution-aware AI skills.
+By codifying expert analysis, rigorous specification, and multi-agent peer review into a system that stops only for Xiao's yes on the skill's name and folder, SkillForge provides a blueprint for building the next generation of robust, reliable, and evolution-aware AI skills.
 
 **It transforms skill creation from an art into an engineering discipline.**
 

@@ -14,6 +14,8 @@ The specification follows meta-prompting principles:
 
 ## Full Specification Template
 
+This copy has no scripts section. The complete template, scripts included, is `assets/templates/skill-spec-template.xml`: start from that one.
+
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <skill_specification version="1.0">
@@ -271,14 +273,14 @@ The specification follows meta-prompting principles:
     </content_checks>
 
     <evolution_checks>
-      <check type="timelessness">Score >= 7</check>
+      <check type="timelessness">Aim for a score >= 7; reported, does not block</check>
       <check type="extensions">Extension points documented</check>
       <check type="dependencies">No hardcoded transient dependencies</check>
     </evolution_checks>
 
     <synthesis_requirements>
       <requirement>Unanimous 3/3 approval from synthesis panel</requirement>
-      <requirement>All agents score >= 7 in their focus areas</requirement>
+      <requirement>No blocking finding left</requirement>
     </synthesis_requirements>
   </verification_protocol>
 
@@ -325,7 +327,7 @@ The specification follows meta-prompting principles:
 ### Metadata Section
 
 - `analysis_iterations`: How many regression questioning rounds were completed
-- `timelessness_score`: Must be ≥7 or skill needs redesign
+- `timelessness_score`: Aim for ≥7; reported, does not block
 - `lenses_applied`: List all thinking models that were used
 
 ### Context Section
@@ -387,7 +389,7 @@ Before proceeding to Phase 3 generation:
 - [ ] Anti-patterns derived from analysis, not generic
 
 ### Evolution
-- [ ] Timelessness score ≥7 with justification
+- [ ] Timelessness score with justification (aim for ≥7; reported, does not block)
 - [ ] Temporal projection for 6mo, 1yr, 2yr
 - [ ] Extension points specific and actionable
 

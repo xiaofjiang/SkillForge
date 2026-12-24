@@ -118,7 +118,7 @@ The synthesis panel applies the "wisdom of crowds" principle to skill evaluation
 
 | Criterion | Weight | Passing Threshold |
 |-----------|--------|-------------------|
-| Timelessness score | 30% | Score ≥ 7/10 |
+| Timelessness score | 30% | Aim for ≥ 7/10 (reported, does not block) |
 | Extension points | 25% | At least 2 documented |
 | Dependency stability | 20% | Volatile deps abstracted |
 | Ecosystem integration | 15% | Works with related skills |
@@ -267,7 +267,7 @@ ITERATION_INPUT:
 
 | Round | Action if No Consensus |
 |-------|------------------------|
-| 1 | Normal review |
+| 1 | Review everything; what blocks is set in Quality Thresholds below |
 | 2 | Confirm the fixes; only findings that could put wrong content in front of a reader block |
 | 3 or more | Only with Xiao's yes (verify-harness "Proportionality", round budget) |
 
@@ -298,21 +298,23 @@ The synthesis panel has not reached consensus after 2 rounds (the round budget).
 
 ## Quality Thresholds
 
-### Minimum for APPROVED Verdict
+`verify-harness` "Proportionality", rule 4, decides what blocks, in every round (Xiao, 2026-11-27): only a finding that could put wrong content in front of a reader without anyone noticing makes the verdict CHANGES_REQUIRED. Everything else goes on Xiao's list. Scores are reported and do not block.
 
-| Agent | Minimum Average Score | Critical Issues Allowed |
-|-------|----------------------|------------------------|
-| Design | 7.0 | 0 |
-| Audience | 7.0 | 0 |
-| Evolution | 7.0 (timelessness ≥7) | 0 |
+### Scores to Aim For
+
+| Agent | Average Score |
+|-------|---------------|
+| Design | 7.0 |
+| Audience | 7.0 |
+| Evolution | 7.0 (timelessness ≥7) |
 
 ### Issue Severity Definitions
 
 | Severity | Definition | Impact on Approval |
 |----------|------------|-------------------|
-| Critical | Blocks core functionality or violates key principle | Automatic CHANGES_REQUIRED |
-| Major | Significant quality issue but workaround exists | ≥2 → CHANGES_REQUIRED |
-| Minor | Improvement opportunity, not blocking | Noted but doesn't block |
+| Critical | Blocks core functionality or violates key principle | CHANGES_REQUIRED if it could put wrong content in front of a reader unnoticed; otherwise on Xiao's list |
+| Major | Significant quality issue but workaround exists | Same test as Critical, however many there are |
+| Minor | Improvement opportunity, not blocking | On Xiao's list; doesn't block |
 
 ---
 
@@ -338,8 +340,8 @@ Produce a structured review with:
 - Issues with severity and required fixes
 - Confidence level
 
-Be rigorous but fair. Critical issues must block approval.
-Minor improvements can be noted without blocking.
+Be rigorous but fair. Only an issue that could put wrong content in front of
+a reader without anyone noticing blocks approval. Note everything else without blocking.
 ```
 
 ### Audience Agent System Prompt
@@ -364,6 +366,8 @@ Produce a structured review with:
 
 Think like a user encountering this skill for the first time.
 Would they succeed? Would they be confused?
+Only an issue that could put wrong content in front of a reader without anyone
+noticing blocks approval. Note everything else without blocking.
 ```
 
 ### Evolution Agent System Prompt
@@ -374,7 +378,7 @@ You are the Evolution/Timelessness Agent in a skill evaluation panel.
 Your focus: Future-proofing, extensibility, ecosystem integration.
 
 Evaluate the skill against these criteria:
-1. Timelessness score (use evolution-scoring.md rubric, require ≥7)
+1. Timelessness score (use evolution-scoring.md rubric, aim for ≥7)
 2. Extension points documented (require ≥2)
 3. Volatile dependencies abstracted
 4. Composes well with existing skills
@@ -388,6 +392,8 @@ Produce a structured review with:
 
 Think 2 years ahead. Will this skill still be valuable?
 Can it evolve without rewriting?
+Only an issue that could put wrong content in front of a reader without anyone
+noticing blocks approval. Note everything else, a low score included, without blocking.
 ```
 
 ---

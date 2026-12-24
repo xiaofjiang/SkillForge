@@ -1,10 +1,12 @@
 # Testing a skill with fresh subagents
 
-*Last updated: 2026-12-22 (moved here from the superpowers plugin, version 3.6.2, `testing-skills-with-subagents`, when Xiao kept that plugin off; hub card q480-superpowers-leftovers A, bead claude-code-k7et.7)*
+*Last updated: 2026-12-24 (skills audit fixes: which models run the tests; hub card q612 A, bead claude-code-9ui9); 2026-12-22 (moved here from the superpowers plugin, version 3.6.2, `testing-skills-with-subagents`, when Xiao kept that plugin off; hub card q480-superpowers-leftovers A, bead claude-code-k7et.7)*
 
 The one owner of the method. `skillforge` (pre-deploy test), `skill-edit` (Test if material) and `verify-harness` (skill-authoring lane, check 3) point here.
 
 **Core rule:** if you did not watch an agent get it wrong without the change, you do not know the change fixes anything.
+
+**Models:** `model-and-subagent-routing` Step 1, row "Fresh-reader test of a skill". Name the model when you launch the tester; otherwise it takes the session's.
 
 ## Which test
 

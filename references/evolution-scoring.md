@@ -1,6 +1,6 @@
 # Evolution Scoring Framework
 
-The Evolution/Timelessness lens is the core evaluative perspective for SkillCreator v3.0. Every skill must score ≥7 on timelessness to be approved.
+The Evolution/Timelessness lens is the core evaluative perspective for SkillCreator v3.0. Aim for ≥7 on timelessness; the score is reported and does not block approval (synthesis-protocol.md, Quality Thresholds).
 
 ## Overview
 
@@ -12,7 +12,7 @@ Skills that score poorly become:
 - Obstacles to ecosystem evolution
 - Technical debt for future Claude users
 
-**Requirement:** All generated skills must score ≥7/10 on timelessness.
+**Target:** ≥7/10 on timelessness.
 
 ---
 
@@ -336,6 +336,6 @@ The Evolution/Timelessness Agent in the synthesis panel uses this framework to e
 1. Applies the full scoring rubric
 2. Documents score justification
 3. Identifies specific improvements if score < 7
-4. Only approves if score ≥ 7
+4. Reports the score; what blocks approval is in synthesis-protocol.md, Quality Thresholds
 
 **Unanimous approval requires all three agents, including Evolution Agent, to approve.**

@@ -36,7 +36,7 @@ Aspirational config reference (not read by any script in this repo as of the 202
 
 ```yaml
 SKILLCREATOR_CONFIG:
-  mode: autonomous
+  mode: autonomous   # stops for Xiao's yes on the skill's name and folder
   depth: maximum  # always
 
   analysis:
@@ -51,7 +51,7 @@ SKILLCREATOR_CONFIG:
     escalate_to_human: true
 
   evolution:
-    min_timelessness_score: 7
+    min_timelessness_score: 7   # a target; a lower score is reported and does not block
     min_extension_points: 2
     require_temporal_projection: true
 

@@ -332,7 +332,7 @@ For each identified script, document in the specification:
 Run the validation script:
 
 \`\`\`bash
-python ~/.claude/skills/my-skill/scripts/validate_output.py <input-file>
+python3 ~/.claude/skills/my-skill/scripts/validate_output.py <input-file>
 \`\`\`
 
 Expected output:
@@ -346,13 +346,13 @@ Expected output:
 If generating multiple files:
 
 \`\`\`bash
-python scripts/batch_validate.py --directory output/
+python3 scripts/batch_validate.py --directory output/
 \`\`\`
 
 For single file:
 
 \`\`\`bash
-python scripts/validate_single.py output/result.json
+python3 scripts/validate_single.py output/result.json
 \`\`\`
 ```
 
@@ -360,7 +360,7 @@ python scripts/validate_single.py output/result.json
 
 ```markdown
 \`\`\`bash
-cat result.json | python scripts/transform.py --format yaml > result.yaml
+cat result.json | python3 scripts/transform.py --format yaml > result.yaml
 \`\`\`
 ```
 
@@ -369,13 +369,13 @@ cat result.json | python scripts/transform.py --format yaml > result.yaml
 ```markdown
 \`\`\`bash
 # Initialize project
-python scripts/tracker.py init "My Project"
+python3 scripts/tracker.py init "My Project"
 
 # Add a step
-python scripts/tracker.py add-step "First milestone" --project my-project.json
+python3 scripts/tracker.py add-step "First milestone" --project my-project.json
 
 # Update status
-python scripts/tracker.py update step-001 --status verified
+python3 scripts/tracker.py update step-001 --status verified
 \`\`\`
 ```
 
@@ -400,9 +400,9 @@ Every script must be documented in SKILL.md:
 
 | Script | Purpose | Usage |
 |--------|---------|-------|
-| `validate_output.py` | Verify generated artifacts | `python scripts/validate_output.py <path>` |
-| `generate_report.py` | Create summary report | `python scripts/generate_report.py --project <name>` |
-| `tracker.py` | Track progress across sessions | `python scripts/tracker.py <command> [args]` |
+| `validate_output.py` | Verify generated artifacts | `python3 scripts/validate_output.py <path>` |
+| `generate_report.py` | Create summary report | `python3 scripts/generate_report.py --project <name>` |
+| `tracker.py` | Track progress across sessions | `python3 scripts/tracker.py <command> [args]` |
 
 ### Exit Codes
 

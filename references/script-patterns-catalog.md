@@ -633,8 +633,8 @@ def verify_non_empty(output):
 validate_<target>.py - Validates <target> against <standard>
 
 Usage:
-    python validate_<target>.py <path>
-    python validate_<target>.py <path> --strict
+    python3 validate_<target>.py <path>
+    python3 validate_<target>.py <path> --strict
 """
 
 import argparse
@@ -682,10 +682,10 @@ if __name__ == "__main__":
 <name>_tracker.py - Track progress for <purpose>
 
 Usage:
-    python <name>_tracker.py init "Project Name"
-    python <name>_tracker.py add-item "Item description"
-    python <name>_tracker.py update <id> --status completed
-    python <name>_tracker.py status
+    python3 <name>_tracker.py init "Project Name"
+    python3 <name>_tracker.py add-item "Item description"
+    python3 <name>_tracker.py update <id> --status completed
+    python3 <name>_tracker.py status
 """
 
 import argparse
@@ -743,7 +743,7 @@ if __name__ == "__main__":
 generate_<artifact>.py - Generate <artifact> from <input>
 
 Usage:
-    python generate_<artifact>.py <input> --output <output>
+    python3 generate_<artifact>.py <input> --output <output>
 """
 
 import argparse
