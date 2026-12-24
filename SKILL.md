@@ -16,7 +16,7 @@ metadata:
 
 # SkillForge 4.0 - Intelligent Skill Router & Creator
 
-*Last updated: 2026-12-22 (description shortened after a trigger test; Xiao, hub card q478 A, bead claude-code-k7et.7); 2026-12-22 (superpowers pointers replaced: the plugin is off; hub card q480-superpowers-leftovers A, bead claude-code-k7et.7); 2026-12-21 (Opus 5.6 model ids; Xiao, card q440, bead claude-code-en97); 2026-12-11 (validate-skill.py parses frontmatter as real YAML through Ruby when PyYAML is missing, and checks top-level keys plus metadata status and review-by; this skill's own metadata gained both; review r3); 2026-12-11 (template description double-quoted so a ": " in it still parses, review r3; template frontmatter: version, status and review-by under metadata so quick_validate passes; validate-skill.py reads the same shape; review r2); 2026-12-11 (model ids moved from Opus 4.5 to Opus 5.5 here, in the config reference and the synthesis diagram; the new-skill template no longer pins a model; bead claude-code-q162.4)*
+*Last updated: 2026-12-24 (skills audit fixes: a new skill is built and tested outside the live skills folder, then copied in; hub card q612 A, bead claude-code-9ui9); 2026-12-22 (description shortened after a trigger test; Xiao, hub card q478 A, bead claude-code-k7et.7); 2026-12-22 (superpowers pointers replaced: the plugin is off; hub card q480-superpowers-leftovers A, bead claude-code-k7et.7); 2026-12-21 (Opus 5.6 model ids; Xiao, card q440, bead claude-code-en97); 2026-12-11 (validate-skill.py parses frontmatter as real YAML through Ruby when PyYAML is missing, and checks top-level keys plus metadata status and review-by; this skill's own metadata gained both; review r3); 2026-12-11 (template description double-quoted so a ": " in it still parses, review r3; template frontmatter: version, status and review-by under metadata so quick_validate passes; validate-skill.py reads the same shape; review r2); 2026-12-11 (model ids moved from Opus 4.5 to Opus 5.5 here, in the config reference and the synthesis diagram; the new-skill template no longer pins a model; bead claude-code-q162.4)*
 
 Analyzes ANY input to find, improve, or create the right skill.
 
@@ -141,10 +141,12 @@ Validate before Phase 3: all sections present, every decision has a WHY, timeles
 ### Generation order
 
 ```
-1. Create directory structure
-   mkdir -p ~/.claude/skills/{skill-name}/references
-   mkdir -p ~/.claude/skills/{skill-name}/assets/templates
-   mkdir -p ~/.claude/skills/{skill-name}/scripts  # if scripts needed
+1. Create directory structure in a gitignored build folder, never in ~/.claude/skills:
+   every open chat can use a skill the moment it is saved there, tested or not.
+   mkdir -p ~/Personal/.{skill-name}-work/{skill-name}/references
+   mkdir -p ~/Personal/.{skill-name}-work/{skill-name}/assets/templates
+   mkdir -p ~/Personal/.{skill-name}-work/{skill-name}/scripts  # if scripts needed
+   Add .{skill-name}-work/ to ~/Personal/.gitignore at once.
 
 2. Write SKILL.md: frontmatter, title+intro, Quick Start, Triggers (3-5 phrases),
    Quick Reference table, How It Works, Commands, Scripts section (if applicable),
@@ -160,6 +162,14 @@ Validate before Phase 3: all sections present, every decision has a WHY, timeles
    for the decision tree (script vs no script) and the 5 agentic patterns
    (self-verification, error recovery, state persistence, structured output,
    graceful degradation).
+
+6. Go live last, only after the validators, the pre-deploy subagent test and the
+   reviews below have passed on the build folder:
+   test -e ~/.claude/skills/{skill-name} && echo "name taken, stop" || cp -R ~/Personal/.{skill-name}-work/{skill-name} ~/.claude/skills/
+   diff -r ~/Personal/.{skill-name}-work/{skill-name} ~/.claude/skills/{skill-name}  # must print nothing
+   Then run python3 ~/.claude/scripts/skill_list_size.py again: it counts only live
+   skills, so a pass before this step does not include the new one. If it does not
+   exit 0, take the new folder back out and shorten first.
 ```
 
 ### Quality checks during generation
@@ -185,9 +195,9 @@ Validate before Phase 3: all sections present, every decision has a WHY, timeles
 ## Validation & Packaging
 
 ```bash
-python scripts/quick_validate.py ~/.claude/skills/my-skill/     # required for packaging
-python scripts/validate-skill.py ~/.claude/skills/my-skill/     # full structural validation
-python scripts/package_skill.py ~/.claude/skills/my-skill/ ./dist
+python scripts/quick_validate.py ~/Personal/.my-skill-work/my-skill/     # required for packaging
+python scripts/validate-skill.py ~/Personal/.my-skill-work/my-skill/     # full structural validation
+python scripts/package_skill.py ~/Personal/.my-skill-work/my-skill/ ./dist
 ```
 
 ### Frontmatter Requirements
@@ -203,7 +213,7 @@ python scripts/package_skill.py ~/.claude/skills/my-skill/ ./dist
 ## Skill Output Structure
 
 ```
-~/.claude/skills/{skill-name}/
+~/.claude/skills/{skill-name}/  # its place once live (Generation order, step 6)
 ├── SKILL.md                    # Main entry point (required)
 ├── references/                 # Deep documentation (optional)
 ├── assets/                     # Templates (optional)
@@ -223,6 +233,7 @@ Every NEW skill is substantive per the `verify-harness` size gate and takes its 
 
 Any skill this session CREATED or MATERIALLY edited (trigger/description changes, new modes, restructured steps) must be tested with the method in `references/testing-skills.md` BEFORE it is declared done (audit I-2). This is TDD for skills: a fresh subagent gets realistic trigger phrases and we watch whether the right skill fires and its steps get followed, before the skill goes live. Skills are Xiao's real codebase; the recurring pain classes here (trigger misfires, wrong-pathway defaults surviving an edit) are exactly what a pre-deploy test catches.
 
+- A new skill is still in its build folder, so it is not on the live list: give the tester its name and description beside that list, and the build folder's `SKILL.md` to follow if it picks it.
 - Run it on the just-built/edited skill; feed it the trigger phrases a real user would type plus one or two neighbor-skill phrases that should NOT fire it.
 - If the wrong skill fires, or a step is skipped or misread, fix the SKILL.md and re-test until clean, inside the round budget with Xiao's yes before a third round (`verify-harness`, "Proportionality"). Do not close the work on a failing test.
 - Trivial cosmetic edits (a typo, a one-word description tweak) are exempt; anything touching triggers, routing, or steps is not.
