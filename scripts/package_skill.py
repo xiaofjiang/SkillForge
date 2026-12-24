@@ -6,11 +6,11 @@ Validates a skill using quick_validate.py, then packages it into a .skill
 file (zip format) for distribution.
 
 Usage:
-    python package_skill.py <path/to/skill-folder> [output-directory]
+    python3 package_skill.py <path/to/skill-folder> [output-directory]
 
 Example:
-    python package_skill.py ~/.claude/skills/my-skill
-    python package_skill.py ~/.claude/skills/my-skill ./dist
+    python3 package_skill.py ~/.claude/skills/my-skill
+    python3 package_skill.py ~/.claude/skills/my-skill ./dist
 """
 
 import sys
@@ -98,10 +98,10 @@ def package_skill(skill_path, output_dir=None):
 
 def main():
     if len(sys.argv) < 2:
-        print("Usage: python package_skill.py <path/to/skill-folder> [output-directory]")
+        print("Usage: python3 package_skill.py <path/to/skill-folder> [output-directory]")
         print("\nExample:")
-        print("  python package_skill.py ~/.claude/skills/my-skill")
-        print("  python package_skill.py ~/.claude/skills/my-skill ./dist")
+        print("  python3 package_skill.py ~/.claude/skills/my-skill")
+        print("  python3 package_skill.py ~/.claude/skills/my-skill ./dist")
         sys.exit(1)
 
     skill_path = sys.argv[1]

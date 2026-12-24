@@ -10,9 +10,9 @@ Responsibilities:
 - Build searchable JSON index for fast matching
 
 Usage:
-    python discover_skills.py
-    python discover_skills.py --verbose
-    python discover_skills.py --output custom_path.json
+    python3 discover_skills.py
+    python3 discover_skills.py --verbose
+    python3 discover_skills.py --output custom_path.json
 
 Exit Codes:
     0  - Success

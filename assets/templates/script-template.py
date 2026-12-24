@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# status: active | review-by: {{REVIEW_BY}}
 """
 {{SCRIPT_NAME}}.py - {{BRIEF_DESCRIPTION}}
 
@@ -9,12 +10,12 @@ Responsibilities:
 - {{RESPONSIBILITY_2}}
 
 Usage:
-    python {{SCRIPT_NAME}}.py <required_arg> [--optional-flag]
-    python {{SCRIPT_NAME}}.py --help
+    python3 {{SCRIPT_NAME}}.py <required_arg> [--optional-flag]
+    python3 {{SCRIPT_NAME}}.py --help
 
 Examples:
-    python {{SCRIPT_NAME}}.py input.json
-    python {{SCRIPT_NAME}}.py input.json --verbose --output result.json
+    python3 {{SCRIPT_NAME}}.py input.json
+    python3 {{SCRIPT_NAME}}.py input.json --verbose --output result.json
 
 Exit Codes:
     0  - Success
@@ -49,12 +50,14 @@ class Result:
         data: Any output data from the operation
         errors: List of error messages
         warnings: List of warning messages
+        exit_code: exit code to use when success is False
     """
     success: bool
     message: str
     data: dict = field(default_factory=dict)
     errors: List[str] = field(default_factory=list)
     warnings: List[str] = field(default_factory=list)
+    exit_code: int = 1
 
     def __bool__(self) -> bool:
         """Allow Result to be used in boolean context."""
@@ -164,8 +167,17 @@ def process(input_path: Path, options: dict) -> Result:
         return Result(
             success=False,
             message=f"Input file not found: {input_path}",
-            errors=[f"File not found: {input_path}"]
+            errors=[f"File not found: {input_path}"],
+            exit_code=3
         )
+
+    # Example:
+    # if input_path.stat().st_size == 0:
+    #     return Result(
+    #         success=False,
+    #         message="Input file is empty",
+    #         exit_code=10
+    #     )
 
     # ----- Processing -----
     # TODO: Implement core logic here
@@ -318,7 +330,7 @@ Examples:
             print(f"Output written to: {args.output}")
 
     # ----- Exit -----
-    sys.exit(0 if result.success else 1)
+    sys.exit(0 if result.success else result.exit_code)
 
 
 if __name__ == "__main__":

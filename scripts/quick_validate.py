@@ -6,8 +6,8 @@ Validates that a skill meets the packaging requirements for distribution.
 This is the minimal validation required before packaging with package_skill.py.
 
 Usage:
-    python quick_validate.py <skill_directory>
-    python quick_validate.py ~/.claude/skills/my-skill/
+    python3 quick_validate.py <skill_directory>
+    python3 quick_validate.py ~/.claude/skills/my-skill/
 """
 
 import sys
@@ -143,9 +143,9 @@ def validate_skill(skill_path):
 
 def main():
     if len(sys.argv) != 2:
-        print("Usage: python quick_validate.py <skill_directory>")
+        print("Usage: python3 quick_validate.py <skill_directory>")
         print("\nExample:")
-        print("  python quick_validate.py ~/.claude/skills/my-skill/")
+        print("  python3 quick_validate.py ~/.claude/skills/my-skill/")
         sys.exit(1)
 
     skill_path = sys.argv[1]

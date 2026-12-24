@@ -6,8 +6,8 @@ Validates that a SKILL.md file meets the requirements defined in
 SkillCreator 3.0's quality standards.
 
 Usage:
-    python validate-skill.py <path-to-skill-directory>
-    python validate-skill.py ~/.claude/skills/my-skill/
+    python3 validate-skill.py <path-to-skill-directory>
+    python3 validate-skill.py ~/.claude/skills/my-skill/
 """
 
 import sys
@@ -291,7 +291,14 @@ class SkillValidator:
         if not scripts_path.exists():
             # Scripts are optional - only warn if skill has bash examples suggesting scripts
             bash_example_count = len(re.findall(r'```bash', self.content))
-            python_example_count = len(re.findall(r'python\s+scripts/', self.content))
+            own_scripts = rf"skills/{re.escape(self.skill_path.resolve().name)}/scripts/"
+            python_example_count = len(re.findall(
+                r"python\s+scripts/|\bpython3\s+(?:scripts/|"
+                rf"""(?:[^\s"'`]*/)?{own_scripts}|"""
+                rf'"(?:[^"\r\n]*/)?{own_scripts}|'
+                rf"'(?:[^'\r\n]*/)?{own_scripts})",
+                self.content
+            ))
 
             if python_example_count > 0:
                 self.check(
@@ -476,8 +483,8 @@ class SkillValidator:
 def main():
     """Main entry point."""
     if len(sys.argv) < 2:
-        print("Usage: python validate-skill.py <path-to-skill-directory>")
-        print("Example: python validate-skill.py ~/.claude/skills/my-skill/")
+        print("Usage: python3 validate-skill.py <path-to-skill-directory>")
+        print("Example: python3 validate-skill.py ~/.claude/skills/my-skill/")
         sys.exit(1)
 
     skill_path = sys.argv[1]

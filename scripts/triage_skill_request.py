@@ -13,9 +13,9 @@ determines the best action:
 - CLARIFY: Ambiguous input, need more information
 
 Usage:
-    python triage_skill_request.py "create a skill for code review"
-    python triage_skill_request.py "help me debug this error" --json
-    python triage_skill_request.py "TypeError: Cannot read property 'map'"
+    python3 triage_skill_request.py "create a skill for code review"
+    python3 triage_skill_request.py "help me debug this error" --json
+    python3 triage_skill_request.py "TypeError: Cannot read property 'map'"
 
 Exit Codes:
     0 - Success
@@ -717,17 +717,17 @@ def format_output(result: Result) -> str:
     elif action == Action.IMPROVE_EXISTING:
         target = details.get("target_skill", "unknown")
         lines.append(f"  Improve skill: {target}")
-        lines.append(f"  Command: SkillCreator: improve {target}")
+        lines.append(f"  Use the skill-edit skill to change: {target}")
 
     elif action == Action.CREATE_NEW:
-        purpose = details.get("purpose", "the requested functionality")
+        purpose = details.get("purpose") or "the requested functionality"
         lines.append(f"  Create new skill for: {purpose}")
-        lines.append(f"  Command: SkillCreator: create a skill for {purpose}")
+        lines.append(f"  Command: SkillForge: create a skill for {purpose}")
 
     elif action == Action.COMPOSE:
         chain = details.get("recommended_chain", [])
         lines.append(f"  Compose skill chain: {' → '.join(chain)}")
-        lines.append(f"  Use SkillComposer to orchestrate")
+        lines.append("  Run these existing skills in order; build nothing")
 
     elif action == Action.CLARIFY:
         suggestion = details.get("suggested_action", "Clarify your intent")
