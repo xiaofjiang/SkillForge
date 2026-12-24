@@ -36,7 +36,7 @@ except ImportError:
 PRIVATE_WORDS = set("""
 student students client clients roster data state token tokens secret secrets
 credential credentials creds password passwords passwd private cookie cookies
-ssn contacts rsa
+ssn ssns apikey contacts rsa ecdsa
 """.split())
 PRIVATE_STARTS = ("student", "client")  # studentlist.md
 PRIVATE_SUFFIXES = {".pem", ".key", ".p12", ".jks"}
@@ -53,8 +53,12 @@ def _private_word(word):
 
 
 def _private_name(name):
+    split = re.sub(r"(?<=[A-Z])(?=[A-Z][a-z])", " ", name)  # APIToken is two words
+    return _has_private_word(name) or _has_private_word(split)
+
+
+def _has_private_word(name):
     word = ""
-    name = re.sub(r"(?<=[A-Z])(?=[A-Z][a-z])", " ", name)  # APIToken is two words
     for char in name:
         if not char.isalpha() or (word and word[-1].islower() and char.isupper()):
             if _private_word(word):

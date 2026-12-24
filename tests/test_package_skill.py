@@ -70,7 +70,7 @@ class PackageSkillTests(unittest.TestCase):
         names = ["references/students/a.md", "student-list.json", "scripts/apiToken.txt", "scripts/HTTPToken.txt",
                  "state/x.json", "ignored/Team.CLIENTS.md", "assets/lantern.PEM",
                  "references/lock.key", "assets/lantern.p12", "scripts/roster2.csv",
-                 "references/studentlist.md", "scripts/creds.json", "assets/id_rsa"]
+                 "references/studentlist.md", "references/STUDENTnames.csv", "scripts/SECRETs.txt", "scripts/creds.json", "assets/id_rsa"]
         for name in names:
             self.put(name)
         expected = ["references/students", "state", *names[1:4], *names[5:]]
