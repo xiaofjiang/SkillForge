@@ -150,7 +150,7 @@ Validate before Phase 3: all sections present, every decision has a WHY, timeles
 
 4. Create assets (templates for generated outputs) if needed.
 
-5. Scripts if needed. Who builds them: model-and-subagent-routing Step 1, the Scripts row
+5. Scripts if needed. Who builds them: model-routing Step 1, the Scripts row
    (Claude writes the spec and hidden checks, Astra builds, Claude tests and reviews before
    it goes live). Starter: assets/templates/script-template.py. Each has the
    "# status: active | review-by: YYYY-MM-DD" line, Result dataclass pattern, exit codes
@@ -268,7 +268,7 @@ Any skill this session CREATED or MATERIALLY edited (trigger/description changes
 - [ ] Timelessness score reported (aim for ≥ 7; a lower score does not block)
 - [ ] `python3 ~/.claude/skills/skillforge/scripts/quick_validate.py <skill folder>` passes, and the YAML parse command in `skill-edit` Step 7 prints no error (quick_validate passes a description holding ": " without quotes)
 - [ ] Created/materially-edited skill passed the `references/testing-skills.md` test (right skill fires, steps followed)
-- [ ] Second review ran on Astra, with Gemini and DeepSeek in parallel (2026-12-05), from the reusable brief, one round plus one confirm, a third only on Xiao's yes (`model-and-subagent-routing` Step 4, "The second reviewer of a skill build is Astra"; card D8, 2026-11-22)
+- [ ] Second review ran on Astra, with Gemini and DeepSeek in parallel (2026-12-05), from the reusable brief, one round plus one confirm, a third only on Xiao's yes (`model-routing` Step 4, "The second reviewer of a skill build is Astra"; card D8, 2026-11-22)
 - [ ] The build report ends with the thread-tree cost line, given at each milestone too (`skill-edit` Step 10, the one owner of that line; card D8, 2026-11-22)
 
 ---
@@ -292,7 +292,7 @@ Any skill this session CREATED or MATERIALLY edited (trigger/description changes
 | `skill-edit` | Changes to an existing skill |
 | `infrastructure-guide` | Owns the Thin-Skill Standard and the lifecycle fields |
 | `verify-harness` | Checks before a skill is called done, and the round budget |
-| `model-and-subagent-routing` | Which model builds, tests and reviews |
+| `model-routing` | Which model builds, tests and reviews |
 
 ## Extension Points
 

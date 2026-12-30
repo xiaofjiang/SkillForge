@@ -6,7 +6,7 @@ The one owner of the method. `skillforge` (pre-deploy test), `skill-edit` (Test 
 
 **Core rule:** if you did not watch an agent get it wrong without the change, you do not know the change fixes anything.
 
-**Models:** `model-and-subagent-routing` Step 1, row "Fresh-reader test of a skill". Name the model when you launch the tester; otherwise it takes the session's.
+**Models:** `model-routing` Step 1, row "Fresh-reader test of a skill". Name the model when you launch the tester; otherwise it takes the session's.
 
 ## Which test
 
