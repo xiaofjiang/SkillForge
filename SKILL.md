@@ -187,7 +187,7 @@ Validate before Phase 3: all sections present, every decision has a WHY, timeles
 
 ### Panel review (Phase 4)
 
-3-4 Opus agents (Design/Architecture, Audience/Usability, Evolution/Timelessness, + Script agent if scripts present) review against distinct criteria; unanimous APPROVED required or it returns to Phase 1 with issues (inside the round budget: a second pass on the fixes, then Xiao's yes before any third, per `verify-harness` "Proportionality"). Only a finding that could put wrong content in front of a reader without anyone noticing sends it back; everything else goes on Xiao's list (same section, rule 4; Xiao, 2026-11-27). Full panel definitions, scoring rubrics, and the consensus protocol: `references/synthesis-protocol.md`. Timelessness scoring (1-10, aim for ≥7; reported, does not block) and anti-obsolescence patterns: `references/evolution-scoring.md`. Architecture pattern selection (single-phase / checklist / generator / multi-phase / multi-agent / orchestrator) and the aspirational config block: `references/architecture-and-config.md`.
+3-4 Opus agents (Design/Architecture, Audience/Usability, Evolution/Timelessness, + Script agent if scripts present) review against distinct criteria; unanimous APPROVED required or it returns to Phase 1 with issues (two rounds: a second pass on the fixes, then the simpler version ships with its limits written down, per `verify-harness` "Proportionality"). Only real harm sends it back (wrong content a reader would not notice, lost work, a wrong send or live write, unapproved spending, a secret let out); everything else goes on Xiao's list (same section, rule 4; Xiao, 2026-11-27). Full panel definitions, scoring rubrics, and the consensus protocol: `references/synthesis-protocol.md`. Timelessness scoring (1-10, aim for ≥7; reported, does not block) and anti-obsolescence patterns: `references/evolution-scoring.md`. Architecture pattern selection (single-phase / checklist / generator / multi-phase / multi-agent / orchestrator) and the aspirational config block: `references/architecture-and-config.md`.
 
 ---
 
@@ -242,7 +242,7 @@ Any skill this session CREATED or MATERIALLY edited (trigger/description changes
 
 - A new skill is still in its build folder, so it is not on the live list: give the tester its name and description beside that list, and the build folder's `SKILL.md` to follow if it picks it.
 - Run it on the just-built/edited skill; feed it the trigger phrases a real user would type plus one or two neighbor-skill phrases that should NOT fire it.
-- If the wrong skill fires, or a step is skipped or misread, fix the SKILL.md and re-test until clean, inside the round budget with Xiao's yes before a third round (`verify-harness`, "Proportionality"). Do not close the work on a failing test.
+- If the wrong skill fires, or a step is skipped or misread, fix the SKILL.md and re-test, two rounds at most; then narrow the skill to what passes (`verify-harness`, "Proportionality"). Do not close the work on a failing test.
 - Trivial cosmetic edits (a typo, a one-word description tweak) are exempt; anything touching triggers, routing, or steps is not.
 - `skill-edit` carries a related step, "Test if material", but scoped tighter (a quick subagent test only for boundary/routing edits). This skillforge gate is broader: it applies on the CREATE path and to any material edit (new modes, restructured steps), and follows `references/testing-skills.md` in full.
 
@@ -268,8 +268,8 @@ Any skill this session CREATED or MATERIALLY edited (trigger/description changes
 - [ ] Timelessness score reported (aim for ≥ 7; a lower score does not block)
 - [ ] `python3 ~/.claude/skills/skillforge/scripts/quick_validate.py <skill folder>` passes, and the YAML parse command in `skill-edit` Step 7 prints no error (quick_validate passes a description holding ": " without quotes)
 - [ ] Created/materially-edited skill passed the `references/testing-skills.md` test (right skill fires, steps followed)
-- [ ] Second review ran on Astra, with Gemini and DeepSeek in parallel (2026-12-05), from the reusable brief, one round plus one confirm, a third only on Xiao's yes (`model-routing` Step 4, "The second reviewer of a skill build is Astra"; card D8, 2026-11-22)
-- [ ] The build report ends with the thread-tree cost line, given at each milestone too (`skill-edit` Step 10, the one owner of that line; card D8, 2026-11-22)
+- [ ] Second review ran on Astra, with Gemini and DeepSeek in parallel (2026-12-05), from the reusable brief, one round plus one confirm, then the simpler version, no third round (`model-routing` Step 4, "The second reviewer of a skill build is Astra"; card D8, 2026-11-22)
+- [ ] The build report ends with the thread-tree cost line, given at each milestone too (`skill-edit` Step 11, the one owner of that line; card D8, 2026-11-22)
 
 ---
 

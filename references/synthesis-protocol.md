@@ -268,10 +268,10 @@ ITERATION_INPUT:
 | Round | Action if No Consensus |
 |-------|------------------------|
 | 1 | Review everything; what blocks is set in Quality Thresholds below |
-| 2 | Confirm the fixes; only findings that could put wrong content in front of a reader block |
-| 3 or more | Only with Xiao's yes (verify-harness "Proportionality", round budget) |
+| 2 | Confirm the fixes; only real harm blocks (`verify-harness`, "Proportionality", rule 4) |
+| 3 | None: the simpler version ships with its limits written down (verify-harness "Proportionality") |
 
-**After Round 2 without consensus:**
+**After Round 2 without consensus:** ship the simpler version when it passes the checks for real harm. Use this block only when narrowing would drop something Xiao asked for:
 
 ```markdown
 ## Human Review Required
@@ -288,7 +288,7 @@ The synthesis panel has not reached consensus after 2 rounds (the round budget).
 ### Options for Human Decision:
 1. Accept with Agent X's recommendations
 2. Accept with Agent Y's recommendations
-3. Accept current state with documented limitations
+3. Accept current state with documented limitations (leave this option out while a real-harm check still fails)
 4. Abandon and redesign from scratch
 
 ### Recommendation: [Human-readable recommendation]
@@ -298,7 +298,7 @@ The synthesis panel has not reached consensus after 2 rounds (the round budget).
 
 ## Quality Thresholds
 
-`verify-harness` "Proportionality", rule 4, decides what blocks, in every round (Xiao, 2026-11-27): only a finding that could put wrong content in front of a reader without anyone noticing makes the verdict CHANGES_REQUIRED. Everything else goes on Xiao's list. Scores are reported and do not block.
+`verify-harness` "Proportionality", rule 4, decides what blocks, in every round (Xiao, 2026-11-27): only real harm makes the verdict CHANGES_REQUIRED, however rare: wrong content a reader would not notice, work lost or overwritten, a send or live write to the wrong place, money spent without her yes, or a secret let out. Everything else goes on Xiao's list. Scores are reported and do not block.
 
 ### Scores to Aim For
 
@@ -312,7 +312,7 @@ The synthesis panel has not reached consensus after 2 rounds (the round budget).
 
 | Severity | Definition | Impact on Approval |
 |----------|------------|-------------------|
-| Critical | Blocks core functionality or violates key principle | CHANGES_REQUIRED if it could put wrong content in front of a reader unnoticed; otherwise on Xiao's list |
+| Critical | Blocks core functionality or violates key principle | CHANGES_REQUIRED if it is real harm (above); otherwise on Xiao's list |
 | Major | Significant quality issue but workaround exists | Same test as Critical, however many there are |
 | Minor | Improvement opportunity, not blocking | On Xiao's list; doesn't block |
 
@@ -340,8 +340,7 @@ Produce a structured review with:
 - Issues with severity and required fixes
 - Confidence level
 
-Be rigorous but fair. Only an issue that could put wrong content in front of
-a reader without anyone noticing blocks approval. Note everything else without blocking.
+Be rigorous but fair. Only real harm, however rare: wrong content a reader would not notice, work lost or overwritten, a send or live write to the wrong place, money spent without her yes, or a secret let out, blocks approval. Note everything else without blocking.
 ```
 
 ### Audience Agent System Prompt
@@ -366,8 +365,7 @@ Produce a structured review with:
 
 Think like a user encountering this skill for the first time.
 Would they succeed? Would they be confused?
-Only an issue that could put wrong content in front of a reader without anyone
-noticing blocks approval. Note everything else without blocking.
+Only real harm, however rare: wrong content a reader would not notice, work lost or overwritten, a send or live write to the wrong place, money spent without her yes, or a secret let out, blocks approval. Note everything else without blocking.
 ```
 
 ### Evolution Agent System Prompt
@@ -392,8 +390,7 @@ Produce a structured review with:
 
 Think 2 years ahead. Will this skill still be valuable?
 Can it evolve without rewriting?
-Only an issue that could put wrong content in front of a reader without anyone
-noticing blocks approval. Note everything else, a low score included, without blocking.
+Only real harm, however rare: wrong content a reader would not notice, work lost or overwritten, a send or live write to the wrong place, money spent without her yes, or a secret let out, blocks approval. Note everything else, a low score included, without blocking.
 ```
 
 ---
